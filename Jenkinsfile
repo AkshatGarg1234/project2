@@ -15,7 +15,7 @@ pipeline{
 			steps{
 				script {
                    			 withCredentials([usernamePassword(credentialsId: 'docker_cred', passwordVariable: 'DOCKER_PASSWORD', usernameVariable: 'DOCKER_USERNAME')]) {
-                       			 sh "echo ${DOCKER_PASSWORD} | docker login -u ${DOCKER_USERNAME} --password-stdin"
+                       			 sh 'echo "${DOCKER_PASSWORD}" | docker login -u "${DOCKER_USERNAME}" --password-stdin'
                    		 	}
 				}
 			}
@@ -27,7 +27,7 @@ pipeline{
 		}
 		stage("Update Image"){
 			steps{
-			   sh 'kubectl set image deployment proj2 project2=akshat471/project2:${BUILD_NUMBER}'
+			   sh 'kubectl set image deployment proj2 httpd=akshat471/project2:${BUILD_NUMBER}'
 			}
 		}
 	}
